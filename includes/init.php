@@ -13,11 +13,9 @@ if (is_dir($sessionDir) && is_writable($sessionDir)) {
 
 ini_set('session.gc_maxlifetime', (string) SESSION_LIFETIME);
 session_set_cookie_params([
-    'lifetime' => SESSION_LIFETIME,
+    'lifetime' => 0,
     'path' => '/',
-    'httponly' => true,
-    'samesite' => 'Lax',
-    'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
+    'samesite' => 'Lax' // This allows the iframe to share the session!
 ]);
 session_start();
 
