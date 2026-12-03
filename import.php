@@ -1,46 +1,31 @@
 <?php
 ini_set('display_errors', 1);
-error_reporting(E_ALL);
 require_once __DIR__ . '/includes/database.php';
 
-// Exact SQL to create the tables
-$sql = "
-CREATE TABLE IF NOT EXISTS users (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(100) NOT NULL,
-    email VARCHAR(255) NOT NULL UNIQUE,
-    password VARCHAR(255) NOT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
+// 1. Drop the old broken tables
+$conn->query("SET FOREIGN_KEY_CHECKS = 0");
+$conn->query("DROP TABLE IF EXISTS study_preferences");
+$conn->query("DROP TABLE IF EXISTS study_sessions");
+$conn->query("SET FOREIGN_KEY_CHECKS = 1");
 
-CREATE TABLE IF NOT EXISTS study_preferences (
+// 2. Create tables with the EXACT column names your PHP expects
+$sql = "
+CREATE TABLE study_preferences (
     user_id INT PRIMARY KEY,
-    daily_goal INT DEFAULT 120,
-    default_session INT DEFAULT 25,
+    daily_goal_minutes INT DEFAULT 120,
+    default_session_minutes INT DEFAULT 25,
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
-CREATE TABLE IF NOT EXISTS study_sessions (
+CREATE TABLE study_sessions (
     id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT NOT NULL,
     subject VARCHAR(100) NOT NULL,
-    planned_seconds INT NOT NULL,
-    elapsed_seconds INT DEFAULT 0,
-    running_since DATETIME NULL,
+    planned_minutes INT NOT NULL,
+    actual_seconds INT DEFAULT 0,
     status ENUM('running', 'paused', 'completed') DEFAULT 'running',
     started_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     ended_at DATETIME NULL,
-    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
-);
-
-CREATE TABLE IF NOT EXISTS study_plans (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    user_id INT NOT NULL,
-    title VARCHAR(120) NOT NULL,
-    notes TEXT NULL,
-    plan_date DATE NOT NULL,
-    plan_time TIME NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 ";
@@ -49,8 +34,8 @@ if ($conn->multi_query($sql)) {
     do {
         if ($res = $conn->store_result()) { $res->free(); }
     } while ($conn->more_results() && $conn->next_result());
-    echo "<h1>Tables created successfully! You can now register.</h1>";
+    echo "<h1>Tables fixed successfully! Go back to the app.</h1>";
 } else {
-    echo "<h1>Error creating tables:</h1><p>" . $conn->error . "</p>";
+    echo "<h1>Error:</h1><p>" . $conn->error . "</p>";
 }
 ?>
