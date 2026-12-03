@@ -46,7 +46,8 @@ try {
     $insert->execute();
     $insert->close();
 } catch (mysqli_sql_exception $e) {
-    die("<h3>Database Error:</h3><p>" . $e->getMessage() . "</p>");
+    error_log('Register failed: ' . $e->getMessage());
+    backToRegisterWithError('Failed to save user. Please check your connection and database tables.');
 }
 
 // Berhasil daftar → kembali ke form login.
