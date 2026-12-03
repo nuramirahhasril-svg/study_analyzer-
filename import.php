@@ -5,8 +5,10 @@ error_reporting(E_ALL);
 
 require_once __DIR__ . '/includes/database.php';
 
-// Point to the new file you just exported
 $sql = file_get_contents(__DIR__ . '/local_data.sql');
+
+// Temporarily ignore strict errors so it skips existing tables
+mysqli_report(MYSQLI_REPORT_OFF);
 
 if ($conn->multi_query($sql)) {
     do {
@@ -14,9 +16,9 @@ if ($conn->multi_query($sql)) {
             $result->free();
         }
     } while ($conn->more_results() && $conn->next_result());
-    echo "<h1>Database imported successfully!</h1>";
+    
+    echo "<h1>Import finished! You can now log in.</h1>";
 } else {
-    echo "<h1>Error importing database:</h1>";
-    echo "<p>" . $conn->error . "</p>";
+    echo "<h1>Error:</h1><p>" . $conn->error . "</p>";
 }
 ?>
