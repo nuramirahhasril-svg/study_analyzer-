@@ -1,0 +1,2 @@
+[phases.setup]
+nixPkgs = ["php81", "php81Extensions.mysqli", "php81Extensions.pdo_mysql", "php81Extensions.mbstring", "php81Extensions.curl", "php81Extensions.openssl"]
