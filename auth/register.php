@@ -1,7 +1,7 @@
 <?php
 /**
  * PROSES REGISTER (daftar akun baru)
- * Menerima form dari index.php, menyimpan user baru ke tabel users,
+ * terima form dari index.php, simpan user baru ke users,
  * lalu kembali ke index.php.
  */
 require_once __DIR__ . '/../includes/init.php';
@@ -46,8 +46,7 @@ try {
     $insert->execute();
     $insert->close();
 } catch (mysqli_sql_exception $e) {
-    error_log('Register failed: ' . $e->getMessage());
-    backToRegisterWithError('Failed to save user. Please check your connection and database tables.');
+    die("<h3>Database Error:</h3><p>" . $e->getMessage() . "</p>");
 }
 
 // Berhasil daftar → kembali ke form login.
