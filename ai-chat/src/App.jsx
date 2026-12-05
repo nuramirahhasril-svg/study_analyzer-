@@ -224,7 +224,10 @@ function App() {
         });
       }
 
-      const response = await window.puter.ai.chat(history, { model: 'gpt-4o-mini' });
+      const response = await window.puter.ai.chat(history, { 
+    model: 'gpt-4o-mini',
+    auth: 'redirect' // This forces a full-page login instead of a popup!
+});
       const reply = getResponseText(response);
       if (!reply) {
         throw new Error('The AI study coach returned an empty response. Please try again.');
