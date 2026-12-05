@@ -16,12 +16,13 @@ require __DIR__ . '/includes/header.php';
 ?>
 
 <section class="chat-page">
-   <iframe
+  <iframe
     class="chat-app-frame"
     src="<?= e(asset('ai-chat/dist/index.html') . '?u=' . currentUserId() . '&studyAnalysis=1') ?>"
     title="AI study coach"
     loading="eager"
-    sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+    sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals"
+    allow="camera; microphone; clipboard-write"
 ></iframe>
 </section>
 
