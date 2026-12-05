@@ -2094,3 +2094,28 @@ h2 {
     box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
     border-color: #d1d5db; /* Slightly highlights the border */
 }
+
+/* =========================================
+   Number 4: AI Thinking Animation
+   ========================================= */
+
+/* Pulsing dots animation */
+@keyframes pulse-dots {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+}
+
+.ai-loading-text::after {
+    content: '...';
+    display: inline-block;
+    width: 1em;
+    text-align: left;
+    animation: pulse-dots 1.5s infinite;
+}
+
+/* Optional: Make the status text look a bit more premium */
+#home-ai-status {
+    font-style: italic;
+    color: #4b5563; 
+    margin-top: 10px;
+}

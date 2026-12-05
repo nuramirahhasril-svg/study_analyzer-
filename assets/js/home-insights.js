@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        statusEl.textContent = "Analyzing your study patterns...";
+        statusEl.innerHTML = '<span class="ai-loading-text">Analyzing your study patterns</span>';
         resultEl.hidden = true;
         analyzeBtn.disabled = true;
 
