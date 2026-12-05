@@ -71,7 +71,7 @@ require __DIR__ . '/includes/header.php';
                             <span><?= $mins ?>m</span>
                         </div>
                         <div style="width: 100%; background: #eee; height: 12px; border-radius: 6px; overflow: hidden;">
-                            <div style="width: <?= $width ?>%; background: #000000; height: 100%; border-radius: 6px;"></div>
+                        <div class="chart-bar-horizontal" style="width: <?= $width ?>%;"></div>
                         </div>
                     </div>
                     <?php endforeach; ?>
@@ -95,7 +95,7 @@ require __DIR__ . '/includes/header.php';
                     ?>
                     <div style="display: flex; flex-direction: column; align-items: center; flex: 1;">
                         <span style="font-size: 0.75em; color: #666; margin-bottom: 6px;"><?= $mins > 0 ? $mins.'m' : '' ?></span>
-                        <div style="width: 20px; background: <?= $mins > 0 ? '#000000' : '#f0f0f0' ?>; height: <?= max(4, $height) ?>px; border-radius: 4px;"></div>
+                       <div class="chart-bar-vertical <?= $mins > 0 ? 'has-data' : '' ?>" style="height: <?= max(4, $height) ?>px;"></div>
                         <span style="font-size: 0.8em; margin-top: 8px; color: #333;"><?= substr($day, 0, 3) ?></span>
                     </div>
                     <?php endforeach; ?>
