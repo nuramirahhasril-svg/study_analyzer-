@@ -2075,3 +2075,22 @@ h2 {
     font-weight: 600;
     font-size: 0.85em;
 }
+
+/* =========================================
+   Number 3: Hover Effects for Cards
+   ========================================= */
+
+/* Add smooth transition to cards */
+.stat-card, .panel, .planner-promo, .ai-pattern-card {
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+/* Lift up on hover */
+.stat-card:hover, 
+.panel:hover, 
+.planner-promo:hover, 
+.ai-pattern-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
+    border-color: #d1d5db; /* Slightly highlights the border */
+}
