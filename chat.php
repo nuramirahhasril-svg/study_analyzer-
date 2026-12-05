@@ -22,7 +22,8 @@ require __DIR__ . '/includes/header.php';
     title="AI study coach"
     loading="eager"
     sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals"
-    allow="camera; microphone; clipboard-write"
+    credentialless
+    crossorigin="anonymous"
 ></iframe>
 </section>
 

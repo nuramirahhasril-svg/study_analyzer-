@@ -12,7 +12,7 @@ class StudyAnalyzerApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Study Analyzer',
-      debugShowCheckedModeBanner: false, // Removes the "Debug" banner
+      debugShowCheckedModeBanner: false,
       theme: ThemeData(primarySwatch: Colors.blue),
       home: const WebViewScreen(),
     );
@@ -32,19 +32,25 @@ class _WebViewScreenState extends State<WebViewScreen> {
   @override
   void initState() {
     super.initState();
-    // Initialize the WebView
     controller = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..setBackgroundColor(const Color(0x00000000))
+      // These lines fix the blank screen issue
+      ..enableZoom(true)
+      ..setUserAgent(
+        "Mozilla/5.0 (Linux; Android 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/110.0.5481.153 Mobile Safari/537.36",
+      )
       ..setNavigationDelegate(
         NavigationDelegate(
           onProgress: (int progress) {},
           onPageStarted: (String url) {},
           onPageFinished: (String url) {},
-          onWebResourceError: (WebResourceError error) {},
+          onWebResourceError: (WebResourceError error) {
+            // This prints errors in the terminal if it fails to load
+            print("WebView Error: ${error.description}");
+          },
         ),
       )
-      // YOUR RAILWAY URL IS HERE
       ..loadRequest(
         Uri.parse('https://studyanalyzer-production.up.railway.app'),
       );
