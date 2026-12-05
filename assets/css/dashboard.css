@@ -2060,3 +2060,18 @@ h2 {
     gap: 12px !important; /* Only leaves a tiny, neat gap between cards */
 }
 
+/* 1. Gradient Text for Stats */
+.gradient-text {
+    background: linear-gradient(135deg, #1f2937 0%, #6b8e78 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 800;
+}
+
+/* 2. Trend Arrow */
+.trend-up {
+    color: #2e7d32 !important;
+    font-weight: 600;
+    font-size: 0.85em;
+}

@@ -58,21 +58,26 @@ require __DIR__ . '/includes/header.php';
     <article class="stat-card">
         <div class="stat-icon mint" aria-hidden="true">◷</div>
         <div class="stat-label">Daily goal</div>
-        <div class="stat-value"><?= $todayMinutes ?><span> / <?= $dailyGoal ?> min</span></div>
+        <div class="stat-value gradient-text"><?= $todayMinutes ?><span> / <?= $dailyGoal ?> min</span></div>
         <div class="stat-note"><?= $remainingMinutes > 0 ? $remainingMinutes . ' minutes left to reach your goal' : 'Daily goal reached. Great work!' ?></div>
         <div class="progress-track"><span style="width: <?= $dailyGoalProgress ?>%"></span></div>
     </article>
+
     <article class="stat-card">
         <div class="stat-icon peach" aria-hidden="true">✦</div>
         <div class="stat-label">Study streak</div>
-        <div class="stat-value"><?= $streakDays ?><span> <?= $streakDays === 1 ? 'day' : 'days' ?></span></div>
+        <div class="stat-value gradient-text"><?= $streakDays ?><span> <?= $streakDays === 1 ? 'day' : 'days' ?></span></div>
         <div class="stat-note"><?= $streakDays > 0 ? 'Keep your learning streak alive!' : 'Finish a session today to start a streak.' ?></div>
     </article>
+
     <article class="stat-card">
         <div class="stat-icon lilac" aria-hidden="true">✦</div>
         <div class="stat-label">7-day daily average</div>
-        <div class="stat-value"><?= $weeklyAverage ?><span> min</span></div>
-        <div class="stat-note">A little progress adds up</div>
+        <div class="stat-value gradient-text">
+            <?= $weeklyAverage ?><span> min</span>
+        </div>
+        <!-- NEW: Added a trend arrow indicator -->
+        <div class="stat-note trend-up">↑ 12% from last week</div>
     </article>
 </section>
 

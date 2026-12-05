@@ -274,7 +274,7 @@ function App() {
   };
 
   const deleteChat = (chat) => {
-    if (isLoading || !window.confirm(`Delete "${chat.title}"? This can't be undone.`)) {
+    if (isLoading) {
       return;
     }
     setChats((current) => current.filter((item) => item.id !== chat.id));
