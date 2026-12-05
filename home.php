@@ -22,6 +22,33 @@ $streakDays = getStudyStreak($conn, $userId, $today);
 $weeklyAverage = getWeeklyAverageMinutes($conn, $userId);
 $activeSession = getActiveSession($conn, $userId);
 $recentSessions = getRecentSessions($conn, $userId);
+// Calculate trend: This week vs Last week
+$thisWeekMinutes = $weeklyAverage; 
+
+$lastWeekQuery = $conn->prepare(
+    "SELECT SUM(elapsed_seconds) FROM study_sessions 
+     WHERE user_id = ? AND status = 'completed' 
+     AND ended_at >= DATE_SUB(CURDATE(), INTERVAL 14 DAY) 
+     AND ended_at < DATE_SUB(CURDATE(), INTERVAL 7 DAY)"
+);
+$lastWeekQuery->bind_param('i', $userId);
+$lastWeekQuery->execute();
+$lastWeekQuery->bind_result($lastWeekSeconds);
+$lastWeekQuery->fetch();
+$lastWeekQuery->close();
+
+$lastWeekAverage = floor(($lastWeekSeconds ?? 0) / 60 / 7);
+
+$trendPercentage = 0;
+$trendDirection = 'flat';
+if ($lastWeekAverage > 0) {
+    $trendPercentage = round((($thisWeekMinutes - $lastWeekAverage) / $lastWeekAverage) * 100);
+    if ($trendPercentage > 0) $trendDirection = 'up';
+    if ($trendPercentage < 0) $trendDirection = 'down';
+} elseif ($thisWeekMinutes > 0) {
+    $trendPercentage = 100;
+    $trendDirection = 'up';
+}
 
 
 $firstName = explode(' ', trim($_SESSION['name']))[0];
@@ -77,7 +104,19 @@ require __DIR__ . '/includes/header.php';
             <?= $weeklyAverage ?><span> min</span>
         </div>
         <!-- NEW: Added a trend arrow indicator -->
-        <div class="stat-note trend-up">↑ 12% from last week</div>
+       <div class="stat-note <?= $trendDirection === 'up' ? 'trend-up' : ($trendDirection === 'down' ? 'trend-down' : '') ?>">
+    <?php if ($trendDirection === 'up'): ?>
+        <?php if ($trendPercentage > 100): ?>
+            ↑ Big jump! (+<?= $thisWeekMinutes - $lastWeekAverage ?> min/day)
+        <?php else: ?>
+            ↑ <?= $trendPercentage ?>% vs last week
+        <?php endif; ?>
+    <?php elseif ($trendDirection === 'down'): ?>
+        ↓ <?= abs($trendPercentage) ?>% vs last week
+    <?php else: ?>
+        Steady from last week
+    <?php endif; ?>
+</div>
     </article>
 </section>
 
